@@ -50,9 +50,7 @@ public abstract class MissingLinkExtension {
    */
   @SuppressWarnings("unused")
   @SuppressFBWarnings("EI_EXPOSE_REP")
-  public Provider<Boolean> getSkip() {
-    return skip;
-  }
+  public abstract Provider<Boolean> getSkip();
 
   /**
    * Determines whether the build should fail if conflicts are detected.
