@@ -14,7 +14,7 @@ import java.util.List;
 /** Generates an HTML report for MissingLink dependency conflicts. */
 public class HTMLReport {
 
-  public static String TITLE = "MissingLink Report";
+  public static final String TITLE = "MissingLink Report";
   private static final ObjectWriter XML_MAPPER =
       new XmlMapper().writerWithDefaultPrettyPrinter().withRootName("tbody");
   private final TableBody tableBody;
