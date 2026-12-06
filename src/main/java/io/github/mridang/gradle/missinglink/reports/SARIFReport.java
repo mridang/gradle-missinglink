@@ -17,7 +17,7 @@ public class SARIFReport {
           .setSerializationInclusion(JsonInclude.Include.NON_NULL)
           .writerWithDefaultPrettyPrinter();
   public static final String SARIF_VERSION = "2.1.0";
-  protected final SarifRoot sarifRoot;
+  private final SarifRoot sarifRoot;
 
   public SARIFReport(List<Conflict> findings) {
     List<SarifResult> results =
