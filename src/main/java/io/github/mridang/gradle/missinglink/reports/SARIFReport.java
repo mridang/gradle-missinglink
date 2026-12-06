@@ -19,9 +19,9 @@ public class SARIFReport {
   private static final String SARIF_VERSION = "2.1.0";
   protected final SarifRoot sarifRoot;
 
-  public SARIFReport(List<Conflict> conflicts) {
+  public SARIFReport(List<Conflict> findings) {
     List<SarifResult> results =
-        conflicts.stream().map(conflict -> new SarifResult(conflict.reason())).toList();
+        findings.stream().map(conflict -> new SarifResult(conflict.reason())).toList();
     this.sarifRoot = new SarifRoot(SARIF_VERSION, List.of(new SarifRun(results)));
   }
 
