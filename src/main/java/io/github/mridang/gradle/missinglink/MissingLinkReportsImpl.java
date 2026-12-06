@@ -14,7 +14,7 @@ import org.gradle.api.reporting.internal.DefaultReportContainer;
 import org.gradle.api.reporting.internal.DefaultSingleFileReport;
 import org.gradle.api.reporting.internal.DelegatingReportContainer;
 
-public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFileReport>
+public abstract class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFileReport>
     implements MissingLinkReports {
 
   @Inject
