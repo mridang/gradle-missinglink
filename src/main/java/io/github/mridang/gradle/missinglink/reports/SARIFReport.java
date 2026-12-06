@@ -25,6 +25,11 @@ public class SARIFReport {
     this.sarifRoot = new SarifRoot(SARIF_VERSION, List.of(new SarifRun(results)));
   }
 
+  /** Returns the SARIF version this report writes. */
+  public String sarifVersion() {
+    return SARIF_VERSION;
+  }
+
   /** Serializes the conflicts to a SARIF JSON file. */
   public void writeToFile(File file) {
     try {
