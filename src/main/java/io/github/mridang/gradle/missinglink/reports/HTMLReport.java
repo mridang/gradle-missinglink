@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import java.util.List;
 
 /** Generates an HTML report for MissingLink dependency conflicts. */
-public class HTMLReport<T> {
+public class HTMLReport<T extends Number> {
 
   private static final ObjectWriter XML_MAPPER =
       new XmlMapper().writerWithDefaultPrettyPrinter().withRootName("tbody");
