@@ -47,7 +47,7 @@ public class HTMLReport {
    *
    * @param file The output file.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(File file) throws IOException {
     try {
       Files.writeString(
           file.toPath(),
