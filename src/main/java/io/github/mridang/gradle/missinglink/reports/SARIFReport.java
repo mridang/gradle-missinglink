@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.ObjectWriter;
 import com.spotify.missinglink.Conflict;
 import java.io.File;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 
 /** Serializes MissingLink conflicts to a SARIF 2.1.0 log. */
@@ -19,7 +20,7 @@ public class SARIFReport {
   private static final String SARIF_VERSION = "2.1.0";
   protected final SarifRoot sarifRoot;
 
-  public SARIFReport(List<Conflict> findings) {
+  public SARIFReport(Collection<Conflict> findings) {
     List<SarifResult> results =
         findings.stream().map(conflict -> new SarifResult(conflict.reason())).toList();
     this.sarifRoot = new SarifRoot(SARIF_VERSION, List.of(new SarifRun(results)));
