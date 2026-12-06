@@ -60,7 +60,7 @@ public abstract class MissingLinkExtension {
    * @return A {@link Property} indicating whether to fail on conflicts.
    */
   @SuppressFBWarnings("EI_EXPOSE_REP")
-  public Property<Boolean> getFailOnConflicts() {
+  protected Property<Boolean> getFailOnConflicts() {
     return failOnConflicts;
   }
 
