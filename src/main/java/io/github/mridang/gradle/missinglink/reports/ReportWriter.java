@@ -11,4 +11,8 @@ public interface ReportWriter {
    * @param file The output file.
    */
   void writeToFile(File file);
+
+  default String name() {
+    return "report";
+  }
 }
