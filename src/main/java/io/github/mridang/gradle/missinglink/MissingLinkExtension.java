@@ -21,7 +21,7 @@ public abstract class MissingLinkExtension {
   private final Property<Boolean> failOnConflicts;
   private final ListProperty<String> includeCategories;
   private final ListProperty<String> excludeDependencies;
-  private final MissingLinkReports reports;
+  private final MissingLinkReportsImpl reports;
 
   /**
    * Constructs the MissingLink extension, initializing its properties.
@@ -97,7 +97,7 @@ public abstract class MissingLinkExtension {
    *
    * @return The {@link MissingLinkReports} instance containing report settings.
    */
-  public MissingLinkReports getReports() {
+  public MissingLinkReportsImpl getReports() {
     return reports;
   }
 
