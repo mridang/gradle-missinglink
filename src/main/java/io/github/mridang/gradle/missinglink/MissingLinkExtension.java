@@ -8,6 +8,7 @@ import org.gradle.api.Project;
 import org.gradle.api.model.ObjectFactory;
 import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
+import org.gradle.api.provider.Provider;
 
 /**
  * Configuration extension for the MissingLink Gradle plugin.
@@ -49,7 +50,7 @@ public abstract class MissingLinkExtension {
    */
   @SuppressWarnings("unused")
   @SuppressFBWarnings("EI_EXPOSE_REP")
-  public Property<Boolean> getSkip() {
+  public Provider<Boolean> getSkip() {
     return skip;
   }
 
