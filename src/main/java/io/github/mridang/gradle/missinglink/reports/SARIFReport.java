@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
+/** Serializes MissingLink conflicts to a SARIF 2.1.0 log. */
 public class SARIFReport {
 
   private static final ObjectWriter OBJECT_MAPPER =
