@@ -26,7 +26,7 @@ public class SARIFReport {
   }
 
   /** Returns the SARIF version this report writes. */
-  public static String sarifVersion() {
+  public String sarifVersion() {
     return SARIF_VERSION;
   }
 
