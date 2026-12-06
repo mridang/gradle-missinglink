@@ -121,7 +121,7 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
       if (reports.getSarif().getRequired().get()) {
         System.out.println("sarif enabled");
         new SARIFReport(conflicts)
-            .writeToFile(reports.getSarif().getOutputLocation().get().getAsFile());
+            .writeToFile(reports.getSarif().getOutputLocation().get().getAsFile(), true);
       }
 
       if (getFailOnConflicts().get()) {

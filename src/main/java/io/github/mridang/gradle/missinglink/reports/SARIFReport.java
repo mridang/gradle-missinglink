@@ -31,7 +31,7 @@ public class SARIFReport {
   }
 
   /** Serializes the conflicts to a SARIF JSON file. */
-  public void writeToFile(File file) {
+  public void writeToFile(File file, boolean pretty) {
     try {
       OBJECT_MAPPER.writeValue(file, sarifRoot);
     } catch (IOException e) {
