@@ -68,7 +68,7 @@ public abstract class MissingLinkExtension {
    * @return A {@link ListProperty} containing the included categories.
    */
   @SuppressWarnings("unused")
-  public ListProperty<String> getIncludeCategories() {
+  public ListProperty<String> getCategories() {
     return includeCategories;
   }
 
