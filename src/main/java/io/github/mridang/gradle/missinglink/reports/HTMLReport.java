@@ -38,6 +38,10 @@ public class HTMLReport implements ReportWriter {
                 .toList());
   }
 
+  public String format() {
+    return "html";
+  }
+
   /**
    * Writes the report to an HTML file.
    *

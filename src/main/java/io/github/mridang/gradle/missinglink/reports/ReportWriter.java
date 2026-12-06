@@ -12,6 +12,8 @@ public interface ReportWriter {
    */
   void writeToFile(File file);
 
+  String format();
+
   default String name() {
     return "report";
   }
