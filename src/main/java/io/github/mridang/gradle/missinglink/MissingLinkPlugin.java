@@ -7,7 +7,7 @@ import org.gradle.api.tasks.TaskProvider;
 public class MissingLinkPlugin implements Plugin<Project> {
 
   public static final String EXTENSION_NAME = "missingLink";
-  public static final String TASK_NAME = "missingLinkCheck";
+  public static final String TASK_ID = "missingLinkCheck";
 
   @Override
   public void apply(Project project) {
@@ -21,7 +21,7 @@ public class MissingLinkPlugin implements Plugin<Project> {
         project
             .getTasks()
             .register(
-                TASK_NAME,
+                TASK_ID,
                 MissingLinkTask.class,
                 task -> {
                   task.setGroup("verification");
