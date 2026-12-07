@@ -1,0 +1,43 @@
+name: Generate Docs
+
+on: pull_request
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ./
+
+jobs:
+  generate-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+            java-version: '21'
+            distribution: 'corretto'
+            cache: gradle
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+            gradle-version: '8.12'
+
+      - name: Generate Docs
+        run: ./gradlew javadoc
+
+      - name: Upload Docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/docs/
+          if-no-files-found: error
