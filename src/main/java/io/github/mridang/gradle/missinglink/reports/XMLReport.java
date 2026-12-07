@@ -81,7 +81,7 @@ public class XMLReport {
    * @param existsIn The artifact where the conflict exists.
    * @param usedBy The artifact using the conflicting dependency.
    */
-  protected record ConflictRecord(
+  record ConflictRecord(
       @JsonProperty("reason") String reason,
       @JsonProperty("category") Conflict.ConflictCategory category,
       @JsonProperty("dependency") DependencyRecord dependency,

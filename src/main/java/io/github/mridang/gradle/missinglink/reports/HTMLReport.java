@@ -85,7 +85,7 @@ public class HTMLReport {
    * @param rows The rows of the table.
    */
   @JacksonXmlRootElement(localName = "tbody")
-  protected record TableBody(
+  private record TableBody(
       @JacksonXmlElementWrapper(useWrapping = false) @JsonProperty("tr") List<TableRow> rows) {
 
     /**
@@ -107,7 +107,7 @@ public class HTMLReport {
    * @param existsIn The artifact where the conflict exists.
    * @param usedBy The artifact using the conflicting dependency.
    */
-  protected record TableRow(
+  private record TableRow(
       @JsonProperty("tdcategorytd") String category,
       @JsonProperty("tdreasontd") String reason,
       @JsonProperty("tddependencytd") String dependency,
