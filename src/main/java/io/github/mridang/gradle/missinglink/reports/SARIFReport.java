@@ -19,7 +19,7 @@ public class SARIFReport {
   private static final String SARIF_VERSION = "2.1.0";
 
   /** The root of the SARIF document. */
-  protected final SarifRoot sarifRoot;
+  final SarifRoot sarifRoot;
 
   /**
    * Constructs a SARIF report from a list of conflicts.
@@ -51,7 +51,7 @@ public class SARIFReport {
    * @param version The SARIF version.
    * @param runs The runs in the report.
    */
-  protected record SarifRoot(
+  record SarifRoot(
       @JsonProperty("sarif") String version, @JsonProperty("runs") List<SarifRun> runs) {
 
     /**
@@ -71,7 +71,7 @@ public class SARIFReport {
    *
    * @param results The results of the run.
    */
-  protected record SarifRun(@JsonProperty("results") List<SarifResult> results) {
+  private record SarifRun(@JsonProperty("results") List<SarifResult> results) {
 
     /**
      * Creates a SARIF run.
@@ -88,7 +88,7 @@ public class SARIFReport {
    *
    * @param message The message describing the result.
    */
-  protected record SarifResult(@JsonProperty("message") String message) {
+  private record SarifResult(@JsonProperty("message") String message) {
     //
   }
 }
