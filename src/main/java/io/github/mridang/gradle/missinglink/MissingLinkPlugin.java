@@ -4,10 +4,17 @@ import org.gradle.api.Plugin;
 import org.gradle.api.Project;
 import org.gradle.api.tasks.TaskProvider;
 
+/** Applies the MissingLink dependency conflict check to a Java project. */
 public class MissingLinkPlugin implements Plugin<Project> {
 
+  /** The name of the extension that configures the plugin. */
   public static final String EXTENSION_NAME = "missingLink";
+
+  /** The name of the task that runs the conflict check. */
   public static final String TASK_NAME = "missingLinkCheck";
+
+  /** Creates the plugin. */
+  public MissingLinkPlugin() {}
 
   @Override
   public void apply(Project project) {
