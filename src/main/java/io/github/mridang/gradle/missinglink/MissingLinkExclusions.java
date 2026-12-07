@@ -26,6 +26,11 @@ public record MissingLinkExclusions(List<String> excludePatterns)
             .get());
   }
 
+  /**
+   * Creates exclusions from a list of patterns.
+   *
+   * @param excludePatterns The exclusion patterns in the form "group:name".
+   */
   public MissingLinkExclusions(List<String> excludePatterns) {
     this.excludePatterns = List.copyOf(excludePatterns);
   }

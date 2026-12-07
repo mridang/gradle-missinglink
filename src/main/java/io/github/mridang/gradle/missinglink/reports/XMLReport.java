@@ -53,9 +53,19 @@ public class XMLReport {
     }
   }
 
+  /**
+   * The root element of the XML report.
+   *
+   * @param conflicts The conflicts to write.
+   */
   @JsonRootName("report")
   public record ReportWrapper(@JsonProperty("conflicts") List<ConflictRecord> conflicts) {
 
+    /**
+     * Creates the wrapper with a copy of the conflicts.
+     *
+     * @param conflicts The conflicts to write.
+     */
     public ReportWrapper(
         @SuppressWarnings("ClassEscapesDefinedScope") List<ConflictRecord> conflicts) {
       this.conflicts = List.copyOf(conflicts);

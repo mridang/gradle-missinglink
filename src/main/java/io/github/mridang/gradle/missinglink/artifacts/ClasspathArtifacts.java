@@ -39,10 +39,20 @@ public record ClasspathArtifacts(List<MissingLinkArtifact> artifacts) {
             .toList());
   }
 
+  /**
+   * Creates the artifacts from a list.
+   *
+   * @param artifacts The list of artifacts to copy.
+   */
   public ClasspathArtifacts(List<MissingLinkArtifact> artifacts) {
     this.artifacts = List.copyOf(artifacts);
   }
 
+  /**
+   * Returns the artifacts on the classpath.
+   *
+   * @return An unmodifiable list of the artifacts.
+   */
   @SuppressWarnings("unused")
   @Override
   public List<MissingLinkArtifact> artifacts() {
