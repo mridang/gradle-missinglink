@@ -50,13 +50,4 @@ public record BootstrapArtifacts(List<Artifact> artifacts) {
   public List<Artifact> artifacts() {
     return Collections.unmodifiableList(artifacts);
   }
-
-  /**
-   * Converts Java 9 module artifacts into Spotify MissingLink Artifacts.
-   *
-   * @return A list of artifacts compatible with the MissingLink library.
-   */
-  public List<Artifact> toMissingLinkArtifacts() {
-    return artifacts();
-  }
 }

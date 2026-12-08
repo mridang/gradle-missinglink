@@ -138,8 +138,7 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
                         .getAsFile()),
             artifacts.toMissingLinkArtifacts(),
             Stream.concat(
-                    artifacts.toMissingLinkArtifacts().stream(),
-                    bootstraps.toMissingLinkArtifacts().stream())
+                    artifacts.toMissingLinkArtifacts().stream(), bootstraps.artifacts().stream())
                 .toList());
 
     conflicts = filterConflicts(conflicts);

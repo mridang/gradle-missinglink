@@ -9,6 +9,6 @@ class BootstrapArtifactsTest {
   @Test
   void shouldLoadJava9ModuleArtifacts() {
     BootstrapArtifacts bootstrapArtifacts = new BootstrapArtifacts();
-    assertFalse(bootstrapArtifacts.toMissingLinkArtifacts().isEmpty());
+    assertFalse(bootstrapArtifacts.artifacts().isEmpty());
   }
 }
