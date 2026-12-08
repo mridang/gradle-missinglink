@@ -19,11 +19,11 @@ public interface MissingLinkReports extends ReportContainer<SingleFileReport> {
   CustomizableHtmlReport getHtml();
 
   /**
-   * The missinglink XML report
+   * The MissingLink XML report.
    *
    * <p>This report IS enabled by default.
    *
-   * @return The missinglink XML report
+   * @return The MissingLink XML report.
    */
   @Internal
   SingleFileReport getXml();
