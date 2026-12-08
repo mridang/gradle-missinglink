@@ -67,13 +67,13 @@ public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFile
   }
 
   @Override
-  public SingleFileReport getXml() {
-    return getByName("xml");
+  public SingleFileReport getSarif() {
+    return getByName("sarif");
   }
 
   @Override
-  public SingleFileReport getSarif() {
-    return getByName("sarif");
+  public SingleFileReport getXml() {
+    return getByName("xml");
   }
 
   /**
