@@ -113,7 +113,13 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
   public void runMissingLinkCheck() throws IOException {
     getLogger().lifecycle("Running MissingLink dependency conflict check...");
 
-    var exclusions = new MissingLinkExclusions(getProject());
+    var exclusions =
+        new MissingLinkExclusions(
+            getProject()
+                .getExtensions()
+                .getByType(MissingLinkExtension.class)
+                .getExcludeDependencies()
+                .get());
     var artifacts = new ClasspathArtifacts(getProject()).filter(exclusions);
     var bootstraps = new BootstrapArtifacts();
 

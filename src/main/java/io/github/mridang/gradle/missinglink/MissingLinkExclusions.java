@@ -2,7 +2,6 @@ package io.github.mridang.gradle.missinglink;
 
 import java.util.List;
 import java.util.function.Predicate;
-import org.gradle.api.Project;
 
 /**
  * Represents a set of excluded artifacts, allowing users to exclude dependencies by full name.
@@ -11,20 +10,6 @@ import org.gradle.api.Project;
  */
 public record MissingLinkExclusions(List<String> excludePatterns)
     implements Predicate<MissingLinkArtifact> {
-
-  /**
-   * Constructs exclusions from the project configuration.
-   *
-   * @param project The Gradle project instance.
-   */
-  public MissingLinkExclusions(Project project) {
-    this(
-        project
-            .getExtensions()
-            .getByType(MissingLinkExtension.class)
-            .getExcludeDependencies()
-            .get());
-  }
 
   /**
    * Creates exclusions from a list of patterns.
