@@ -21,6 +21,15 @@ public record MissingLinkExclusions(List<String> excludePatterns)
   }
 
   /**
+   * Checks whether no exclusion patterns are configured.
+   *
+   * @return {@code true} if there are no exclusion patterns, otherwise {@code false}.
+   */
+  public boolean isEmpty() {
+    return excludePatterns.isEmpty();
+  }
+
+  /**
    * Checks if a given artifact is excluded based on its group, name, or version.
    *
    * @param artifact The artifact metadata.
