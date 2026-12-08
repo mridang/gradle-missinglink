@@ -53,9 +53,19 @@ public class XMLReport {
     }
   }
 
+  /**
+   * The root element of the XML report.
+   *
+   * @param conflicts The conflicts to write.
+   */
   @JsonRootName("report")
   public record ReportWrapper(@JsonProperty("conflicts") List<ConflictRecord> conflicts) {
 
+    /**
+     * Creates the wrapper with a copy of the conflicts.
+     *
+     * @param conflicts The conflicts to write.
+     */
     public ReportWrapper(
         @SuppressWarnings("ClassEscapesDefinedScope") List<ConflictRecord> conflicts) {
       this.conflicts = List.copyOf(conflicts);
@@ -71,7 +81,7 @@ public class XMLReport {
    * @param existsIn The artifact where the conflict exists.
    * @param usedBy The artifact using the conflicting dependency.
    */
-  protected record ConflictRecord(
+  record ConflictRecord(
       @JsonProperty("reason") String reason,
       @JsonProperty("category") Conflict.ConflictCategory category,
       @JsonProperty("dependency") DependencyRecord dependency,

@@ -26,7 +26,12 @@ java {
     }
 }
 
-javadoc.options.addStringOption('Xdoclint:none')
+javadoc {
+	destinationDir = file("$buildDir/docs")
+	options.encoding = 'UTF-8'
+	options.addBooleanOption('Xwerror', true)
+	options.addBooleanOption('Xdoclint:all', true)
+}
 
 // Configuration for the Spotbugs plugin. It seems that it isn't possible to define
 // the output report formats here and those seem to be defined on the individual

@@ -14,9 +14,16 @@ import org.gradle.api.reporting.internal.DefaultReportContainer;
 import org.gradle.api.reporting.internal.DefaultSingleFileReport;
 import org.gradle.api.reporting.internal.DelegatingReportContainer;
 
+/** The report container for the MissingLink task, holding the HTML, XML and SARIF reports. */
 public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFileReport>
     implements MissingLinkReports {
 
+  /**
+   * Creates the report container with its default reports.
+   *
+   * @param project the project whose build directory holds the reports
+   * @param objectFactory the factory used to create the reports
+   */
   @Inject
   public MissingLinkReportsImpl(Project project, ObjectFactory objectFactory) {
     super(

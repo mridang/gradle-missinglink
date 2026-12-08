@@ -39,26 +39,50 @@ public class SARIFReport {
     }
   }
 
-  /** SARIF Root structure. */
-  protected record SarifRoot(
+  /**
+   * SARIF Root structure.
+   *
+   * @param version The SARIF version.
+   * @param runs The runs in the report.
+   */
+  record SarifRoot(
       @JsonProperty("sarif") String version, @JsonProperty("runs") List<SarifRun> runs) {
 
+    /**
+     * Creates a SARIF root.
+     *
+     * @param version The SARIF version.
+     * @param runs The runs in the report.
+     */
     public SarifRoot(String version, @JsonProperty("runs") List<SarifRun> runs) {
       this.version = version;
       this.runs = List.copyOf(runs);
     }
   }
 
-  /** SARIF Run structure. */
-  protected record SarifRun(@JsonProperty("results") List<SarifResult> results) {
+  /**
+   * SARIF Run structure.
+   *
+   * @param results The results of the run.
+   */
+  private record SarifRun(@JsonProperty("results") List<SarifResult> results) {
 
+    /**
+     * Creates a SARIF run.
+     *
+     * @param results The results of the run.
+     */
     public SarifRun(List<SarifResult> results) {
       this.results = List.copyOf(results);
     }
   }
 
-  /** SARIF Result structure. */
-  protected record SarifResult(@JsonProperty("message") String message) {
+  /**
+   * SARIF Result structure.
+   *
+   * @param message The message describing the result.
+   */
+  private record SarifResult(@JsonProperty("message") String message) {
     //
   }
 }

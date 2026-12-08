@@ -83,18 +83,35 @@ public class HTMLReport<T extends Number> {
     }
   }
 
-  /** Represents the body of the HTML table (generated dynamically). */
+  /**
+   * Represents the body of the HTML table (generated dynamically).
+   *
+   * @param rows The rows of the table.
+   */
   @JacksonXmlRootElement(localName = "tbody")
-  protected record TableBody(
+  private record TableBody(
       @JacksonXmlElementWrapper(useWrapping = false) @JsonProperty("tr") List<TableRow> rows) {
 
+    /**
+     * Creates the table body with a copy of the rows.
+     *
+     * @param rows The rows of the table.
+     */
     public TableBody(List<TableRow> rows) {
       this.rows = List.copyOf(rows);
     }
   }
 
-  /** Represents a row in the HTML table. */
-  protected record TableRow(
+  /**
+   * Represents a row in the HTML table.
+   *
+   * @param category The conflict category.
+   * @param reason The reason for the conflict.
+   * @param dependency The dependency causing the conflict.
+   * @param existsIn The artifact where the conflict exists.
+   * @param usedBy The artifact using the conflicting dependency.
+   */
+  private record TableRow(
       @JsonProperty("tdcategorytd") String category,
       @JsonProperty("tdreasontd") String reason,
       @JsonProperty("tddependencytd") String dependency,

@@ -32,10 +32,20 @@ public record BootstrapArtifacts(List<Artifact> artifacts) {
             .toList());
   }
 
+  /**
+   * Creates the bootstrap artifacts from a list.
+   *
+   * @param artifacts The list of artifacts to copy.
+   */
   public BootstrapArtifacts(List<Artifact> artifacts) {
     this.artifacts = List.copyOf(artifacts);
   }
 
+  /**
+   * Returns the Java 9 module artifacts.
+   *
+   * @return An unmodifiable list of the artifacts.
+   */
   @Override
   public List<Artifact> artifacts() {
     return Collections.unmodifiableList(artifacts);

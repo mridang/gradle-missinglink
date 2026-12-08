@@ -32,23 +32,50 @@ import org.gradle.api.tasks.TaskAction;
 import org.gradle.util.ConfigureUtil;
 import org.jetbrains.annotations.NotNull;
 
+/** The task that checks the runtime classpath for dependency conflicts. */
 @CacheableTask
 public abstract class MissingLinkTask extends DefaultTask implements Reporting<MissingLinkReports> {
 
+  /**
+   * Whether the build fails when conflicts are found.
+   *
+   * @return the fail-on-conflicts flag
+   */
   @Input
   public abstract Property<Boolean> getFailOnConflicts();
 
+  /**
+   * Packages whose conflicts are ignored when they are the source of the reference.
+   *
+   * @return the ignored source packages
+   */
   @Input
   public abstract ListProperty<String> getIgnoreSourcePackages();
 
+  /**
+   * Packages whose conflicts are ignored when they are the target of the reference.
+   *
+   * @return the ignored destination packages
+   */
   @Input
   public abstract ListProperty<String> getIgnoreDestinationPackages();
 
+  /**
+   * The classpath whose classes and jars are checked.
+   *
+   * @return the classpath to check
+   */
   @Classpath
   public abstract ConfigurableFileCollection getClasspath();
 
   private final MissingLinkReports reports;
 
+  /**
+   * Creates the task and its reports.
+   *
+   * @param project the project the task belongs to
+   * @param objectFactory the factory used to create the reports
+   */
   @SuppressWarnings("InjectOnConstructorOfAbstractClass")
   @SuppressFBWarnings("CT_CONSTRUCTOR_THROW")
   @Inject
@@ -77,6 +104,11 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
     return reports;
   }
 
+  /**
+   * Runs the conflict check, writes the enabled reports and fails the build if configured.
+   *
+   * @throws IOException if a report cannot be written
+   */
   @TaskAction
   public void runMissingLinkCheck() throws IOException {
     getLogger().lifecycle("Running MissingLink dependency conflict check...");
