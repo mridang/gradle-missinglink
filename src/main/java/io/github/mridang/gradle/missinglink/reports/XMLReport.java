@@ -10,7 +10,7 @@ import java.util.List;
 import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonRootName;
 
 /** Generates an XML report for MissingLink dependency conflicts. */
-public class XMLReport {
+public final class XMLReport {
 
   private static final ObjectWriter XML_MAPPER =
       new XmlMapper().writerWithDefaultPrettyPrinter().withRootName("report");
