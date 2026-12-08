@@ -63,7 +63,7 @@ class SARIFReportTest {
     SARIFReport report = new SARIFReport(conflicts);
 
     File outputFile = new File(tempDir, "report.sarif");
-    report.writeToFile(outputFile);
+    report.writeToFile(outputFile.toPath());
 
     SarifRoot sarifRoot = JSON_READER.readValue(outputFile);
     assertEquals(sarifRoot, report.sarifRoot);

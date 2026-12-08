@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.spotify.missinglink.Conflict;
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 
 /** Generates a SARIF report for MissingLink dependency conflicts. */
@@ -35,11 +35,11 @@ public class SARIFReport {
   /**
    * Serializes the conflicts to a SARIF JSON file.
    *
-   * @param file The file to which the report should be written.
+   * @param path The path to which the report should be written.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(Path path) {
     try {
-      OBJECT_MAPPER.writeValue(file, sarifRoot);
+      OBJECT_MAPPER.writeValue(path.toFile(), sarifRoot);
     } catch (IOException e) {
       throw new RuntimeException("Failed to write SARIF report", e);
     }
