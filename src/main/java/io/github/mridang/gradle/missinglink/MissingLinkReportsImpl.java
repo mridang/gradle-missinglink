@@ -43,10 +43,9 @@ public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFile
                   project.getLayout().getBuildDirectory().dir("reports/missinglink");
 
               // Explicitly convert Provider<Directory> to Provider<RegularFile>
-              Provider<RegularFile> htmlFile = reportsDir.map(dir -> dir.file("missinglink.html"));
-              Provider<RegularFile> xmlFile = reportsDir.map(dir -> dir.file("missinglink.xml"));
-              Provider<RegularFile> sarifFile =
-                  reportsDir.map(dir -> dir.file("missinglink.sarif"));
+              Provider<RegularFile> htmlFile = reportFile(reportsDir, "missinglink.html");
+              Provider<RegularFile> xmlFile = reportFile(reportsDir, "missinglink.xml");
+              Provider<RegularFile> sarifFile = reportFile(reportsDir, "missinglink.sarif");
 
               // Assign output locations
               htmlReport.getOutputLocation().set(htmlFile.get().getAsFile());
@@ -75,5 +74,16 @@ public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFile
   @Override
   public SingleFileReport getSarif() {
     return getByName("sarif");
+  }
+
+  /**
+   * Resolves a report file name inside the reports directory.
+   *
+   * @param reportsDir the directory that holds the reports
+   * @param fileName the name of the report file
+   * @return a provider of the report file
+   */
+  private static Provider<RegularFile> reportFile(Provider<Directory> reportsDir, String fileName) {
+    return reportsDir.map(dir -> dir.file(fileName));
   }
 }
