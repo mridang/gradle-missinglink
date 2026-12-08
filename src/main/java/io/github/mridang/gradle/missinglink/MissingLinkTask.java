@@ -11,6 +11,7 @@ import io.github.mridang.gradle.missinglink.reports.HTMLReport;
 import io.github.mridang.gradle.missinglink.reports.SARIFReport;
 import io.github.mridang.gradle.missinglink.reports.XMLReport;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -149,7 +150,8 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
       if (reports.getHtml().getRequired().get()) {
         System.out.println("Html enabled");
         new HTMLReport(conflicts)
-            .writeToFile(reports.getHtml().getOutputLocation().get().getAsFile());
+            .writeToFile(
+                reports.getHtml().getOutputLocation().get().getAsFile(), StandardCharsets.UTF_8);
       }
       if (reports.getXml().getRequired().get()) {
         System.out.println("xml enabled");

@@ -8,6 +8,7 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import com.spotify.missinglink.Conflict;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.util.List;
 
@@ -42,8 +43,9 @@ public class HTMLReport {
    * Writes the report to an HTML file.
    *
    * @param file The output file.
+   * @param charset The charset used to encode the file.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(File file, Charset charset) {
     try {
       Files.writeString(
           file.toPath(),
@@ -73,7 +75,8 @@ public class HTMLReport {
               + """
           </table>
       </body>
-      </html>""");
+      </html>""",
+          charset);
     } catch (IOException e) {
       throw new RuntimeException("Failed to write HTML report", e);
     }

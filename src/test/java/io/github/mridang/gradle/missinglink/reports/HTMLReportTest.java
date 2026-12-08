@@ -10,6 +10,7 @@ import com.spotify.missinglink.datamodel.MethodDependencyBuilder;
 import com.spotify.missinglink.datamodel.MethodDescriptorBuilder;
 import com.spotify.missinglink.datamodel.TypeDescriptors;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -55,6 +56,6 @@ class HTMLReportTest {
     HTMLReport report = new HTMLReport(conflicts);
 
     File outputFile = new File(tempDir, "report.html");
-    report.writeToFile(outputFile);
+    report.writeToFile(outputFile, StandardCharsets.UTF_8);
   }
 }
