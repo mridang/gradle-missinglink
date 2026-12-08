@@ -61,6 +61,15 @@ public record ClasspathArtifacts(List<MissingLinkArtifact> artifacts) {
   }
 
   /**
+   * Returns the number of artifacts on the classpath.
+   *
+   * @return The number of artifacts.
+   */
+  public int size() {
+    return artifacts.size();
+  }
+
+  /**
    * Filters the artifacts based on exclusions.
    *
    * @param exclusions The exclusion rules.
