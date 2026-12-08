@@ -33,6 +33,15 @@ public record BootstrapArtifacts(List<Artifact> artifacts) {
   }
 
   /**
+   * Returns bootstrap artifacts with no entries.
+   *
+   * @return An empty set of bootstrap artifacts.
+   */
+  public static BootstrapArtifacts empty() {
+    return new BootstrapArtifacts(List.of());
+  }
+
+  /**
    * Creates the bootstrap artifacts from a list.
    *
    * @param artifacts The list of artifacts to copy.
