@@ -38,7 +38,7 @@ class MissingLinkPluginTest {
   @ParameterizedTest
   @MethodSource("projectProvider")
   void testPluginRegistersTask(Project project) {
-    Task missingLinkTask = project.getTasks().findByName(MissingLinkPlugin.TASK_NAME);
+    Task missingLinkTask = project.getTasks().findByName("missingLinkCheck");
     assertNotNull(missingLinkTask);
     assertEquals("verification", missingLinkTask.getGroup());
     assertEquals(
@@ -52,7 +52,7 @@ class MissingLinkPluginTest {
     Task checkTask = project.getTasks().getByName("check");
     assertNotNull(checkTask);
 
-    Task missingLinkTask = project.getTasks().getByName(MissingLinkPlugin.TASK_NAME);
+    Task missingLinkTask = project.getTasks().getByName("missingLinkCheck");
     assertNotNull(missingLinkTask);
 
     Set<String> resolvedDependencies =
