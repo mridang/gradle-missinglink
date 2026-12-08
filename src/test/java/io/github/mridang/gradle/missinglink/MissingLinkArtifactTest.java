@@ -28,7 +28,7 @@ class MissingLinkArtifactTest {
     assertEquals("example-lib", artifact.name());
     assertEquals("2.3.4", artifact.version());
     assertEquals(artifactFile, artifact.file());
-    assertEquals("org.example:example-lib:2.3.4", artifact.toArtifactName().name());
+    assertEquals("org.example:example-lib:2.3.4", artifact.toArtifactName());
   }
 
   /** Simple implementation of {@link ResolvedArtifact} for testing purposes. */

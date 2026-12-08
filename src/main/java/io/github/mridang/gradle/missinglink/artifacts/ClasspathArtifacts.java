@@ -2,6 +2,7 @@ package io.github.mridang.gradle.missinglink.artifacts;
 
 import com.spotify.missinglink.ArtifactLoader;
 import com.spotify.missinglink.datamodel.Artifact;
+import com.spotify.missinglink.datamodel.ArtifactName;
 import io.github.mridang.gradle.missinglink.MissingLinkArtifact;
 import io.github.mridang.gradle.missinglink.MissingLinkExclusions;
 import java.io.IOException;
@@ -81,7 +82,8 @@ public record ClasspathArtifacts(List<MissingLinkArtifact> artifacts) {
             artifact -> {
               try {
                 LOGGER.trace("Loading artifact: {}", artifact.file());
-                return ARTIFACT_LOADER.load(artifact.toArtifactName(), artifact.file());
+                return ARTIFACT_LOADER.load(
+                    new ArtifactName(artifact.toArtifactName()), artifact.file());
               } catch (IOException e) {
                 throw new RuntimeException("Failed to load artifact: " + artifact.file(), e);
               }

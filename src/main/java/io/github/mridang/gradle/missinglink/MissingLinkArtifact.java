@@ -1,6 +1,5 @@
 package io.github.mridang.gradle.missinglink;
 
-import com.spotify.missinglink.datamodel.ArtifactName;
 import java.io.File;
 import org.gradle.api.artifacts.ResolvedArtifact;
 
@@ -29,11 +28,11 @@ public record MissingLinkArtifact(String group, String name, String version, Fil
   }
 
   /**
-   * Converts to a Spotify MissingLink {@code ArtifactName}.
+   * Formats the coordinates as a Maven-style artifact name.
    *
-   * @return The artifact name in the required format.
+   * @return The artifact name in the form "group:name:version".
    */
-  public ArtifactName toArtifactName() {
-    return new ArtifactName("%s:%s:%s".formatted(group, name, version));
+  public String toArtifactName() {
+    return "%s:%s:%s".formatted(group, name, version);
   }
 }
