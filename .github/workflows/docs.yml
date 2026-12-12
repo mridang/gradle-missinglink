@@ -47,3 +47,19 @@ jobs:
           path: build/docs-${{ github.event.pull_request.head.sha || github.sha }}.tar
           archive: false
           if-no-files-found: error
+
+  breaking-changes:
+    needs: generate-docs
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+
+    steps:
+      - name: Runner Common Setup
+        uses: mridang/action-runner-common@v1
+
+      - name: Check for breaking changes
+        uses: mridang/action-breaking-changes@v1
+        with:
+          language: java
