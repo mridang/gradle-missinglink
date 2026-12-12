@@ -110,7 +110,7 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
    * @throws IOException if a report cannot be written
    */
   @TaskAction
-  public void runMissingLinkCheck() throws IOException {
+  public void runConflictCheck() throws IOException {
     getLogger().lifecycle("Running MissingLink dependency conflict check...");
 
     var exclusions = new MissingLinkExclusions(getProject());
