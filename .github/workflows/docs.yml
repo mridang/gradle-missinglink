@@ -61,5 +61,3 @@ jobs:
 
       - name: Check for breaking changes
         uses: mridang/action-breaking-changes@v1
-        with:
-          language: java
