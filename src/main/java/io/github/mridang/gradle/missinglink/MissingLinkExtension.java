@@ -83,16 +83,6 @@ public abstract class MissingLinkExtension {
   }
 
   /**
-   * Adds a dependency to the exclusion list.
-   *
-   * @param dependency The dependency to exclude (format: "group:name").
-   */
-  @SuppressWarnings("unused")
-  public void excludeDependency(String dependency) {
-    this.excludeDependencies.add(dependency);
-  }
-
-  /**
    * Returns the reports configuration for the MissingLink plugin.
    *
    * @return The {@link MissingLinkReports} instance containing report settings.

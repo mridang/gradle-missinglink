@@ -63,7 +63,7 @@ class XMLReportTest {
     XMLReport report = new XMLReport(conflicts);
 
     File outputFile = new File(tempDir, "report.xml");
-    report.writeToFile(outputFile);
+    report.writeToFile(outputFile.toPath());
 
     XMLReport.ReportWrapper actualConflicts = XML_READER.readValue(outputFile);
 

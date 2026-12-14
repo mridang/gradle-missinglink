@@ -55,6 +55,6 @@ class HTMLReportTest {
     HTMLReport report = new HTMLReport(conflicts);
 
     File outputFile = new File(tempDir, "report.html");
-    report.writeToFile(outputFile);
+    report.writeToFile(outputFile, false);
   }
 }

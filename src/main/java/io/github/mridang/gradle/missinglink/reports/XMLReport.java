@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.spotify.missinglink.Conflict;
-import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonRootName;
 
@@ -45,9 +45,9 @@ public class XMLReport {
    *
    * @param file The file to which the report should be written.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(Path file) {
     try {
-      XML_MAPPER.writeValue(file, new ReportWrapper(this.conflicts));
+      XML_MAPPER.writeValue(file.toFile(), new ReportWrapper(this.conflicts));
     } catch (IOException e) {
       throw new RuntimeException("Failed to write XML report", e);
     }
@@ -59,7 +59,7 @@ public class XMLReport {
    * @param conflicts The conflicts to write.
    */
   @JsonRootName("report")
-  public record ReportWrapper(@JsonProperty("conflicts") List<ConflictRecord> conflicts) {
+  public record ReportWrapper(@JsonProperty("issues") List<ConflictRecord> conflicts) {
 
     /**
      * Creates the wrapper with a copy of the conflicts.

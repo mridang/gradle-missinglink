@@ -13,14 +13,14 @@ import com.spotify.missinglink.datamodel.ClassTypeDescriptor;
 import com.spotify.missinglink.datamodel.MethodDependencyBuilder;
 import com.spotify.missinglink.datamodel.MethodDescriptorBuilder;
 import com.spotify.missinglink.datamodel.TypeDescriptors;
-import io.github.mridang.gradle.missinglink.reports.SARIFReport.SarifRoot;
+import io.github.mridang.gradle.missinglink.reports.SarifReport.SarifRoot;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-class SARIFReportTest {
+class SarifReportTest {
 
   private static final ObjectReader JSON_READER = new ObjectMapper().readerFor(SarifRoot.class);
 
@@ -60,7 +60,7 @@ class SARIFReportTest {
             createConflict(
                 ConflictCategory.METHOD_SIGNATURE_NOT_FOUND, "Missing method in ClassA", 30),
             createConflict(ConflictCategory.CLASS_NOT_FOUND, "Conflicting library version", 40));
-    SARIFReport report = new SARIFReport(conflicts);
+    SarifReport report = new SarifReport(conflicts);
 
     File outputFile = new File(tempDir, "report.sarif");
     report.writeToFile(outputFile);

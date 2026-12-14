@@ -16,7 +16,7 @@ class MissingLinkExclusionTest {
     MissingLinkExclusions exclusions =
         new MissingLinkExclusions(List.of("org.example:excluded-lib"));
     MissingLinkArtifact artifact =
-        new MissingLinkArtifact("org.example", "excluded-lib", "1.0.0", new File("lib.jar"));
+        new MissingLinkArtifact("excluded-lib", "org.example", "1.0.0", new File("lib.jar"));
 
     assertTrue(exclusions.test(artifact), "Artifact should be excluded");
   }
@@ -27,7 +27,7 @@ class MissingLinkExclusionTest {
     MissingLinkExclusions exclusions =
         new MissingLinkExclusions(List.of("org.example:excluded-lib"));
     MissingLinkArtifact artifact =
-        new MissingLinkArtifact("com.example", "allowed-lib", "1.0.0", new File("lib.jar"));
+        new MissingLinkArtifact("allowed-lib", "com.example", "1.0.0", new File("lib.jar"));
 
     assertFalse(exclusions.test(artifact), "Artifact should NOT be excluded");
   }

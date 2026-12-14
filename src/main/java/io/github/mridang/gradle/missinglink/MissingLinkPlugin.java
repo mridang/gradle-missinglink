@@ -8,10 +8,10 @@ import org.gradle.api.tasks.TaskProvider;
 public class MissingLinkPlugin implements Plugin<Project> {
 
   /** The name of the extension that configures the plugin. */
-  public static final String EXTENSION_NAME = "missingLink";
+  public static final String EXTENSION_NAME = "missingLinks";
 
   /** The name of the task that runs the conflict check. */
-  public static final String TASK_NAME = "missingLinkCheck";
+  static final String TASK_NAME = "missingLinkCheck";
 
   /** Creates the plugin. */
   public MissingLinkPlugin() {}

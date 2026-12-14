@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.List;
 
 /** Generates a SARIF report for MissingLink dependency conflicts. */
-public class SARIFReport {
+public class SarifReport {
 
   private static final ObjectWriter OBJECT_MAPPER =
       new ObjectMapper()
@@ -26,7 +26,7 @@ public class SARIFReport {
    *
    * @param conflicts The list of detected conflicts.
    */
-  public SARIFReport(List<Conflict> conflicts) {
+  public SarifReport(List<Conflict> conflicts) {
     List<SarifResult> results =
         conflicts.stream().map(conflict -> new SarifResult(conflict.reason())).toList();
     this.sarifRoot = new SarifRoot(SARIF_VERSION, List.of(new SarifRun(results)));

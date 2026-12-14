@@ -9,10 +9,12 @@ import com.spotify.missinglink.Conflict;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.OpenOption;
+import java.nio.file.StandardOpenOption;
 import java.util.List;
 
 /** Generates an HTML report for MissingLink dependency conflicts. */
-public class HTMLReport {
+public final class HTMLReport {
 
   private static final ObjectWriter XML_MAPPER =
       new XmlMapper().writerWithDefaultPrettyPrinter().withRootName("tbody");
@@ -42,11 +44,11 @@ public class HTMLReport {
    * Writes the report to an HTML file.
    *
    * @param file The output file.
+   * @param append Whether to append to the file instead of replacing it.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(File file, boolean append) {
     try {
-      Files.writeString(
-          file.toPath(),
+      String report =
           """
       <html>
       <head>
@@ -73,7 +75,13 @@ public class HTMLReport {
               + """
           </table>
       </body>
-      </html>""");
+      </html>""";
+      Files.writeString(
+          file.toPath(),
+          report,
+          append
+              ? new OpenOption[] {StandardOpenOption.CREATE, StandardOpenOption.APPEND}
+              : new OpenOption[] {StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE});
     } catch (IOException e) {
       throw new RuntimeException("Failed to write HTML report", e);
     }

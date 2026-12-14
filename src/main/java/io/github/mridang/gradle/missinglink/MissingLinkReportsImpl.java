@@ -76,4 +76,14 @@ public class MissingLinkReportsImpl extends DelegatingReportContainer<SingleFile
   public SingleFileReport getSarif() {
     return getByName("sarif");
   }
+
+  /**
+   * Returns the JSON report, which shares the XML report output for this build.
+   *
+   * @return the JSON report
+   */
+  @Override
+  public SingleFileReport getJson() {
+    return getXml();
+  }
 }

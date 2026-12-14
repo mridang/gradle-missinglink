@@ -37,4 +37,14 @@ public interface MissingLinkReports extends ReportContainer<SingleFileReport> {
    */
   @Internal
   SingleFileReport getSarif();
+
+  /**
+   * The missinglink JSON report.
+   *
+   * <p>This report is NOT enabled by default.
+   *
+   * @return The missinglink JSON report
+   */
+  @Internal
+  SingleFileReport getJson();
 }

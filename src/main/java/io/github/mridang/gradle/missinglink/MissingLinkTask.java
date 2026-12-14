@@ -8,7 +8,7 @@ import groovy.lang.Closure;
 import io.github.mridang.gradle.missinglink.artifacts.BootstrapArtifacts;
 import io.github.mridang.gradle.missinglink.artifacts.ClasspathArtifacts;
 import io.github.mridang.gradle.missinglink.reports.HTMLReport;
-import io.github.mridang.gradle.missinglink.reports.SARIFReport;
+import io.github.mridang.gradle.missinglink.reports.SarifReport;
 import io.github.mridang.gradle.missinglink.reports.XMLReport;
 import java.io.IOException;
 import java.util.List;
@@ -51,14 +51,6 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
    */
   @Input
   public abstract ListProperty<String> getIgnoreSourcePackages();
-
-  /**
-   * Packages whose conflicts are ignored when they are the target of the reference.
-   *
-   * @return the ignored destination packages
-   */
-  @Input
-  public abstract ListProperty<String> getIgnoreDestinationPackages();
 
   /**
    * The classpath whose classes and jars are checked.
@@ -114,7 +106,7 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
     getLogger().lifecycle("Running MissingLink dependency conflict check...");
 
     var exclusions = new MissingLinkExclusions(getProject());
-    var artifacts = new ClasspathArtifacts(getProject()).filter(exclusions);
+    var artifacts = new ClasspathArtifacts(getProject()).withoutExclusions(exclusions);
     var bootstraps = new BootstrapArtifacts();
 
     ConflictChecker checker = new ConflictChecker();
@@ -143,16 +135,16 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
       if (reports.getHtml().getRequired().get()) {
         System.out.println("Html enabled");
         new HTMLReport(conflicts)
-            .writeToFile(reports.getHtml().getOutputLocation().get().getAsFile());
+            .writeToFile(reports.getHtml().getOutputLocation().get().getAsFile(), false);
       }
       if (reports.getXml().getRequired().get()) {
         System.out.println("xml enabled");
         new XMLReport(conflicts)
-            .writeToFile(reports.getXml().getOutputLocation().get().getAsFile());
+            .writeToFile(reports.getXml().getOutputLocation().get().getAsFile().toPath());
       }
       if (reports.getSarif().getRequired().get()) {
         System.out.println("sarif enabled");
-        new SARIFReport(conflicts)
+        new SarifReport(conflicts)
             .writeToFile(reports.getSarif().getOutputLocation().get().getAsFile());
       }
 
@@ -166,17 +158,12 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
 
   private List<Conflict> filterConflicts(List<Conflict> conflicts) {
     List<String> ignoreSource = getIgnoreSourcePackages().get();
-    List<String> ignoreDestination = getIgnoreDestinationPackages().get();
 
     return conflicts.stream()
         .filter(
             conflict ->
                 !ignoreSource.contains(
                     extractPackageName(conflict.dependency().fromClass().getClassName())))
-        .filter(
-            conflict ->
-                !ignoreDestination.contains(
-                    extractPackageName(conflict.dependency().targetClass().getClassName())))
         .collect(Collectors.toList());
   }
 

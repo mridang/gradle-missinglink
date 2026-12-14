@@ -86,7 +86,7 @@ class MissingLinkPluginFunctionalTest {
                     }
                 }
 
-                missingLink {
+                missingLinks {
                     failOnConflicts = true
                 }
             """,
@@ -126,7 +126,7 @@ class MissingLinkPluginFunctionalTest {
                     implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.18.2'
                 }
 
-                missingLink {
+                missingLinks {
                     failOnConflicts = false
                 }
             """,
@@ -171,7 +171,7 @@ class MissingLinkPluginFunctionalTest {
                     }
                 }
 
-                missingLink {
+                missingLinks {
                     failOnConflicts = true
                     excludeDependencies = ['com.fasterxml.*']
                     reports {
@@ -230,7 +230,7 @@ class MissingLinkPluginFunctionalTest {
                     }
                 }
 
-                missingLink {
+                missingLinks {
                     failOnConflicts = true
                     reports {
                         html {
@@ -291,7 +291,7 @@ class MissingLinkPluginFunctionalTest {
                     }
                 }
 
-                missingLink {
+                missingLinks {
                     failOnConflicts = true
                     excludeDependencies = ['com.fasterxml.jackson.core:jackson-databind']
                     reports {
