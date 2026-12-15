@@ -8,7 +8,6 @@ import groovy.lang.Closure;
 import io.github.mridang.gradle.missinglink.artifacts.BootstrapArtifacts;
 import io.github.mridang.gradle.missinglink.artifacts.ClasspathArtifacts;
 import io.github.mridang.gradle.missinglink.reports.HTMLReport;
-import io.github.mridang.gradle.missinglink.reports.SARIFReport;
 import io.github.mridang.gradle.missinglink.reports.XMLReport;
 import java.io.IOException;
 import java.util.List;
@@ -148,12 +147,7 @@ public abstract class MissingLinkTask extends DefaultTask implements Reporting<M
       if (reports.getXml().getRequired().get()) {
         System.out.println("xml enabled");
         new XMLReport(conflicts)
-            .writeToFile(reports.getXml().getOutputLocation().get().getAsFile());
-      }
-      if (reports.getSarif().getRequired().get()) {
-        System.out.println("sarif enabled");
-        new SARIFReport(conflicts)
-            .writeToFile(reports.getSarif().getOutputLocation().get().getAsFile());
+            .writeToFile(reports.getXml().getOutputLocation().get().getAsFile().toPath());
       }
 
       if (getFailOnConflicts().get()) {

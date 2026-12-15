@@ -59,7 +59,7 @@ public abstract class MissingLinkExtension {
    * @return A {@link Property} indicating whether to fail on conflicts.
    */
   @SuppressFBWarnings("EI_EXPOSE_REP")
-  public Property<Boolean> getFailOnConflicts() {
+  public org.gradle.api.provider.Provider<Boolean> getFailOnConflicts() {
     return failOnConflicts;
   }
 
@@ -83,16 +83,6 @@ public abstract class MissingLinkExtension {
   }
 
   /**
-   * Adds a dependency to the exclusion list.
-   *
-   * @param dependency The dependency to exclude (format: "group:name").
-   */
-  @SuppressWarnings("unused")
-  public void excludeDependency(String dependency) {
-    this.excludeDependencies.add(dependency);
-  }
-
-  /**
    * Returns the reports configuration for the MissingLink plugin.
    *
    * @return The {@link MissingLinkReports} instance containing report settings.
@@ -105,9 +95,10 @@ public abstract class MissingLinkExtension {
    * Configures the reports using a DSL block.
    *
    * @param configureAction The action to configure the reports.
+   * @param strict Whether to fail on unknown report settings.
    */
   @SuppressWarnings("unused")
-  public void reports(Action<? super MissingLinkReports> configureAction) {
+  public void reports(Action<? super MissingLinkReports> configureAction, boolean strict) {
     configureAction.execute(reports);
   }
 }

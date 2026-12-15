@@ -56,7 +56,7 @@ public record BootstrapArtifacts(List<Artifact> artifacts) {
    *
    * @return A list of artifacts compatible with the MissingLink library.
    */
-  public List<Artifact> toMissingLinkArtifacts() {
+  public java.util.Collection<Artifact> toMissingLinkArtifacts() {
     return artifacts();
   }
 }

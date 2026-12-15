@@ -11,7 +11,7 @@ public class MissingLinkPlugin implements Plugin<Project> {
   public static final String EXTENSION_NAME = "missingLink";
 
   /** The name of the task that runs the conflict check. */
-  public static final String TASK_NAME = "missingLinkCheck";
+  public static final String TASK_NAME = "missingLinkVerify";
 
   /** Creates the plugin. */
   public MissingLinkPlugin() {}

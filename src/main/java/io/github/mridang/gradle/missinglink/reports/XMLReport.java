@@ -43,11 +43,11 @@ public class XMLReport {
   /**
    * Writes the XML report to a file.
    *
-   * @param file The file to which the report should be written.
+   * @param file The path to which the report should be written.
    */
-  public void writeToFile(File file) {
+  public void writeToFile(java.nio.file.Path file) {
     try {
-      XML_MAPPER.writeValue(file, new ReportWrapper(this.conflicts));
+      XML_MAPPER.writeValue(file.toFile(), new ReportWrapper(this.conflicts));
     } catch (IOException e) {
       throw new RuntimeException("Failed to write XML report", e);
     }
