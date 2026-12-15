@@ -29,6 +29,7 @@ java {
 javadoc {
 	destinationDir = file("$buildDir/docs")
 	options.encoding = 'UTF-8'
+	options.linkSource = true
 	options.addBooleanOption('Xwerror', true)
 	options.addBooleanOption('Xdoclint:all', true)
 }
