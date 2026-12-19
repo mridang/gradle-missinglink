@@ -2,6 +2,7 @@
   "plugins": [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
+    "gradle-semantic-release-plugin",
     [
       "@semantic-release/exec",
       {
@@ -9,7 +10,6 @@
         "publishCmd": "./gradlew publish"
       }
     ],
-    "gradle-semantic-release-plugin",
     [
       "@semantic-release/github",
       {
