@@ -41,6 +41,7 @@ jobs:
         run: gradle test --no-daemon
 
       - name: Upload Reports
+        if: always()
         uses: mridang/action-test-reporter@v3
         with:
           results-path: build/reports/tests/test/*.xml
