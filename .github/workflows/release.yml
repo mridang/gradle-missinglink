@@ -23,6 +23,10 @@ jobs:
     steps:
       - name: Runner Common Setup
         uses: mridang/action-runner-common@v1
+        with:
+          cache-paths: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
 
       - name: Checkout code
         uses: actions/checkout@v7
